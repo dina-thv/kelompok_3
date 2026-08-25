@@ -1,0 +1,657 @@
+/* ==========================================================================
+   1. SISTEM VARIABEL WARNA PASTEL & ELEMEN VISUAL
+   ========================================================================== */
+:root {
+    /* Palet Pastel Kreatif */
+    --pastel-bg: #f7faf7;          /* Mint Soft Background */
+    --pastel-card-bg: #ffffff;
+    --pastel-sage: #e2efe0;        /* Soft Sage Green */
+    --pastel-blush: #fceceb;       /* Soft Peach/Blush */
+    --pastel-sky: #e4f3f7;         /* Soft Pastel Blue */
+    --pastel-cream: #fbf6ec;       /* Warm Cream */
+    --pastel-mint: #d8f3e5;        /* Mint Highlight */
+    
+    /* Aksen Warna Kontras Tinggi (Mudah Dibaca) */
+    --accent-green: #386641;       /* Forest Green Utama */
+    --accent-hover: #2a4d31;       /* Dark Green Hover */
+    --accent-terracotta: #bc4749;  /* Terracotta Soft Accent */
+    
+    /* Tipografi & Warna Teks */
+    --text-main: #1d2d23;          /* Dark Forest Charcoal */
+    --text-muted: #526356;         /* Soft Gray-Green Body Text */
+    --text-light: #7a8c7e;
+    
+    /* Font Families */
+    --font-heading: 'Quicksand', sans-serif;
+    --font-body: 'Plus Jakarta Sans', sans-serif;
+    
+    /* Shadow & Border Radius Modern */
+    --radius-sm: 10px;
+    --radius-md: 18px;
+    --radius-lg: 30px;
+    --shadow-soft: 0 12px 35px rgba(56, 102, 65, 0.06);
+    --shadow-hover: 0 18px 40px rgba(56, 102, 65, 0.12);
+}
+
+/* ==========================================================================
+   2. RESET BASIC & LAYOUT UTAMA
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--pastel-bg);
+    color: var(--text-muted);
+    font-family: var(--font-body);
+    font-size: 1rem;
+    line-height: 1.7;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* ==========================================================================
+   3. TOP BAR & NAVIGASI HEADER
+   ========================================================================== */
+.top-announcement {
+    background-color: var(--pastel-sage);
+    color: var(--accent-green);
+    font-size: 0.85rem;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(56, 102, 65, 0.1);
+}
+
+.top-flex {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.top-links a {
+    color: var(--accent-green);
+    text-decoration: none;
+    font-weight: 600;
+    margin-left: 15px;
+    transition: color 0.3s;
+}
+
+.top-links a:hover {
+    color: var(--accent-terracotta);
+}
+
+.navbar-header {
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(12px);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 1px solid var(--pastel-sage);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.02);
+}
+
+.nav-wrapper {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 0;
+}
+
+.brand-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+}
+
+.logo-icon {
+    font-size: 2rem;
+    background: var(--pastel-mint);
+    padding: 6px 12px;
+    border-radius: 50%;
+}
+
+.logo-text h1 {
+    font-family: var(--font-heading);
+    color: var(--text-main);
+    font-size: 1.4rem;
+    font-weight: 700;
+    line-height: 1.1;
+}
+
+.logo-text small {
+    color: var(--text-light);
+    font-size: 0.75rem;
+    letter-spacing: 0.5px;
+}
+
+.main-nav ul {
+    display: flex;
+    list-style: none;
+    align-items: center;
+    gap: 28px;
+}
+
+.nav-link {
+    text-decoration: none;
+    color: var(--text-main);
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: color 0.3s ease;
+}
+
+.nav-link:hover, .nav-link.active {
+    color: var(--accent-green);
+}
+
+.btn-nav-highlight {
+    background-color: var(--pastel-sage);
+    color: var(--accent-green);
+    padding: 10px 22px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+}
+
+.btn-nav-highlight:hover {
+    background-color: var(--accent-green);
+    color: var(--pastel-card-bg);
+}
+
+/* ==========================================================================
+   4. HERO SECTION WITH STATS & FLOATING CARD
+   ========================================================================== */
+.hero-section {
+    padding: 90px 0 70px 0;
+    background: linear-gradient(180deg, var(--pastel-bg) 0%, var(--pastel-cream) 100%);
+}
+
+.hero-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 50px;
+    align-items: center;
+}
+
+.pill-badge {
+    background-color: var(--pastel-blush);
+    color: var(--accent-terracotta);
+    font-size: 0.85rem;
+    font-weight: 700;
+    padding: 6px 18px;
+    border-radius: 30px;
+    display: inline-block;
+    margin-bottom: 20px;
+}
+
+.hero-content h2 {
+    font-family: var(--font-heading);
+    font-size: 3rem;
+    color: var(--text-main);
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.hero-content p {
+    font-size: 1.1rem;
+    color: var(--text-muted);
+    margin-bottom: 35px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 45px;
+}
+
+.stat-counter {
+    display: flex;
+    background: var(--pastel-card-bg);
+    padding: 20px 30px;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-soft);
+    align-items: center;
+    justify-content: space-between;
+}
+
+.stat-number {
+    display: block;
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--accent-green);
+}
+
+.stat-label {
+    font-size: 0.8rem;
+    color: var(--text-light);
+}
+
+.stat-divider {
+    width: 1px;
+    height: 35px;
+    background-color: var(--pastel-sage);
+}
+
+.hero-media {
+    position: relative;
+}
+
+.hero-media img {
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-soft);
+    border: 10px solid var(--pastel-card-bg);
+}
+
+.floating-badge {
+    position: absolute;
+    bottom: -25px;
+    left: -25px;
+    background: var(--pastel-card-bg);
+    padding: 20px;
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    max-width: 300px;
+}
+
+.badge-icon {
+    font-size: 2rem;
+    background: var(--pastel-sky);
+    padding: 10px;
+    border-radius: var(--radius-sm);
+}
+
+.floating-badge h4 {
+    font-size: 0.95rem;
+    color: var(--text-main);
+}
+
+.floating-badge p {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+/* ==========================================================================
+   5. REUSABLE BUTTONS & SECTION COMPONENT
+   ========================================================================== */
+.btn {
+    display: inline-block;
+    padding: 14px 32px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
+}
+
+.btn-primary {
+    background-color: var(--accent-green);
+    color: var(--pastel-card-bg);
+}
+
+.btn-primary:hover {
+    background-color: var(--accent-hover);
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-hover);
+}
+
+.btn-secondary {
+    background-color: var(--pastel-card-bg);
+    color: var(--text-main);
+    border: 2px solid var(--pastel-sage);
+}
+
+.btn-secondary:hover {
+    background-color: var(--pastel-sage);
+}
+
+.btn-wide {
+    width: 100%;
+    max-width: 400px;
+}
+
+.section-padding {
+    padding: 100px 0;
+}
+
+.bg-white { background-color: var(--pastel-card-bg); }
+.bg-cream { background-color: var(--pastel-cream); }
+.bg-mint { background-color: var(--pastel-mint); }
+
+.sub-heading {
+    color: var(--accent-green);
+    font-weight: 700;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.section-header h2 {
+    font-family: var(--font-heading);
+    font-size: 2.4rem;
+    color: var(--text-main);
+    margin: 10px 0 15px 0;
+}
+
+.text-center { text-align: center; }
+.margin-top-40 { margin-top: 40px; }
+.margin-top-30 { margin-top: 30px; }
+.margin-top-20 { margin-top: 20px; }
+
+/* ==========================================================================
+   6. CARDS & SPLIT LAYOUT
+   ========================================================================== */
+.cards-grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+.card-pastel {
+    padding: 45px 35px;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-soft);
+    transition: all 0.3s ease;
+    border: 1px solid rgba(255,255,255,0.6);
+}
+
+.card-pastel:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-hover);
+}
+
+.card-sage { background-color: var(--pastel-sage); }
+.card-blush { background-color: var(--pastel-blush); }
+.card-sky { background-color: var(--pastel-sky); }
+
+.card-emoji {
+    font-size: 3rem;
+    margin-bottom: 20px;
+}
+
+.card-pastel h3 {
+    font-family: var(--font-heading);
+    font-size: 1.4rem;
+    color: var(--text-main);
+    margin-bottom: 12px;
+}
+
+.split-section {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 60px;
+    align-items: center;
+}
+
+.split-text h2 {
+    font-family: var(--font-heading);
+    font-size: 2.3rem;
+    color: var(--text-main);
+    margin: 12px 0 20px 0;
+}
+
+.feature-checklist {
+    list-style: none;
+    margin-top: 25px;
+}
+
+.feature-checklist li {
+    font-weight: 600;
+    color: var(--text-main);
+    margin-bottom: 12px;
+}
+
+.split-media img {
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-soft);
+}
+
+/* ==========================================================================
+   7. TABEL KAMPANYE MODERN
+   ========================================================================== */
+.table-container {
+    background: var(--pastel-card-bg);
+    border-radius: var(--radius-md);
+    padding: 15px;
+    box-shadow: var(--shadow-soft);
+    overflow-x: auto;
+}
+
+.eco-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.eco-table th, .eco-table td {
+    padding: 18px 24px;
+    border-bottom: 1px solid var(--pastel-sage);
+}
+
+.eco-table th {
+    background-color: var(--pastel-sage);
+    color: var(--text-main);
+    font-family: var(--font-heading);
+    font-size: 1rem;
+}
+
+.eco-table tr:hover {
+    background-color: var(--pastel-bg);
+}
+
+.status-pill {
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+.status-success {
+    background-color: var(--pastel-sage);
+    color: var(--accent-green);
+}
+
+.status-active {
+    background-color: var(--pastel-blush);
+    color: var(--accent-terracotta);
+}
+
+.status-warning {
+    background-color: var(--pastel-cream);
+    color: #8a6d3b;
+}
+
+/* ==========================================================================
+   8. FORMULIR RELAWAN (PASTEL CONTAINER)
+   ========================================================================== */
+.form-wrapper {
+    background: var(--pastel-bg);
+    border-radius: var(--radius-lg);
+    padding: 60px;
+    max-width: 900px;
+    margin: 0 auto;
+    border: 2px solid var(--pastel-sage);
+}
+
+.shadow-pastel-lg {
+    box-shadow: var(--shadow-hover);
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.full-width {
+    grid-column: span 2;
+}
+
+.input-group label {
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: var(--text-main);
+    margin-bottom: 8px;
+}
+
+.input-group input,
+.input-group select,
+.input-group textarea {
+    padding: 15px 20px;
+    border: 2px solid var(--pastel-sage);
+    border-radius: var(--radius-sm);
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    background-color: var(--pastel-card-bg);
+    transition: all 0.3s ease;
+}
+
+.input-group input:focus,
+.input-group select:focus,
+.input-group textarea:focus {
+    outline: none;
+    border-color: var(--accent-green);
+    box-shadow: 0 0 0 4px rgba(56, 102, 65, 0.15);
+}
+
+/* ==========================================================================
+   9. FOOTER SECTION
+   ========================================================================== */
+.footer-section {
+    background-color: var(--text-main);
+    color: var(--pastel-card-bg);
+    padding-top: 80px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1.2fr;
+    gap: 40px;
+    padding-bottom: 60px;
+}
+
+.brand-info p {
+    color: var(--text-light);
+    margin-top: 15px;
+    font-size: 0.9rem;
+}
+
+.footer-col h4 {
+    font-family: var(--font-heading);
+    font-size: 1.2rem;
+    color: var(--pastel-sage);
+    margin-bottom: 20px;
+}
+
+.footer-col ul {
+    list-style: none;
+}
+
+.footer-col li {
+    margin-bottom: 12px;
+}
+
+.footer-col a {
+    color: #a3b8a8;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.footer-col a:hover {
+    color: var(--pastel-card-bg);
+}
+
+.footer-col p {
+    color: #a3b8a8;
+    font-size: 0.9rem;
+    margin-bottom: 10px;
+}
+
+.footer-bottom {
+    background-color: #121d16;
+    padding: 22px 0;
+    font-size: 0.85rem;
+    color: var(--text-light);
+    border-top: 1px solid rgba(255,255,255,0.05);
+}
+
+/* ==========================================================================
+   10. RESPONSIVE DESIGN (TABLET & MOBILE)
+   ========================================================================== */
+@media (max-width: 992px) {
+    .hero-grid, .split-section {
+        grid-template-columns: 1fr;
+    }
+    .cards-grid-3 {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .footer-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+    .full-width {
+        grid-column: span 1;
+    }
+}
+
+@media (max-width: 768px) {
+    .top-flex {
+        flex-direction: column;
+        gap: 8px;
+        text-align: center;
+    }
+    .nav-wrapper {
+        flex-direction: column;
+        gap: 15px;
+    }
+    .main-nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    .hero-content h2 {
+        font-size: 2.2rem;
+    }
+    .cards-grid-3, .footer-grid {
+        grid-template-columns: 1fr;
+    }
+    .stat-counter {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+    }
+    .stat-divider {
+        width: 100%;
+        height: 1px;
+    }
+    .form-wrapper {
+        padding: 30px 20px;
+    }
+}
